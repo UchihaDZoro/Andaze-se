@@ -18,6 +18,10 @@ Base URL: `http://127.0.0.1:8000`. All IDs are 12-character lowercase hex conten
 | `GET` | `/api/speak/{id}/{n}?lang=hi\|en` | MP3 of step `n` read by Amazon Polly (neural) |
 | `GET` | `/api/labels/{id}` | Amazon Rekognition labels per step photo `{t_start: [labels]}` |
 
+### Demo passcode
+
+When the server sets `UPLOAD_PASSCODE`, `POST /api/upload` and `POST /api/process/{id}` require the header `X-Passcode: <passcode>`; otherwise they return `401`. `GET /api/meta` reports `upload_locked: true`. Uploads over `MAX_UPLOAD_MB` (default 300) return `413`.
+
 ### Errors
 
 | Code | Meaning |

@@ -177,7 +177,7 @@ Amounts scale linearly by `servings / recipe.serves` and are rounded to kitchen 
 
 ## 7. Security and privacy
 
-- **No public data.** The bucket has all four Block Public Access settings on. Shared cards use pre-signed `GET` URLs scoped to one object and expiring in 7 days.
+- **No public data.** The bucket has all four Block Public Access settings on. Shared cards use pre-signed `GET` URLs scoped to one object and expiring in 7 days. (When signed with an EC2 instance role's temporary credentials, as in the live demo, a URL stops working when those credentials expire, which is a few hours.)
 - **Least privilege.** [`infra/iam-policy.json`](../infra/iam-policy.json) grants only the actions listed above, with S3 scoped to the project bucket.
 - **Input validation.** Video IDs must match `^[0-9a-f]{12}$` before touching the filesystem (no path traversal); serving counts are clamped to 1–50; uploads must have a video extension.
 - **Secrets.** API keys come from `.env` (git-ignored) or the default AWS credential chain; nothing is logged.
@@ -254,3 +254,8 @@ flowchart LR
 
 - How should the system handle a video where the cook corrects herself (*nahi nahi, thoda aur*)? Currently the later statement wins.
 - Should users be able to override an estimate and feed the correction back as a family-specific calibration (*Dadi's katori = 180 ml*)?
+
+
+## Deployment
+
+The live demo (https://100-49-146-43.sslip.io) runs on one EC2 `t3.medium` (Ubuntu 24.04) with an IAM instance role: S3 limited to the project bucket, plus only the Transcribe, Translate (with `comprehend:DetectDominantLanguage` for auto-detect), Polly and Rekognition actions the app uses. Secrets (`GEMINI_API_KEY`, `UPLOAD_PASSCODE`) are SSM Parameter Store `SecureString` values read once at boot. Caddy terminates HTTPS (Let's Encrypt) and proxies to the app on `127.0.0.1:8000`. The security group opens only 80 and 443, and administration goes through SSM, not SSH. Decoding a new video requires the demo passcode (`X-Passcode` header, constant-time compare) and uploads are capped at 300 MB. Details: [deploy/README.md](../deploy/README.md).

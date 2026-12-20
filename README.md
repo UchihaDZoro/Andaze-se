@@ -12,7 +12,7 @@
 [![Python](https://img.shields.io/badge/Python-3.10+-ff9900?style=for-the-badge&logo=python&logoColor=white&labelColor=232f3e)](#run-it-locally)
 [![License: MIT](https://img.shields.io/badge/License-MIT-ff9900?style=for-the-badge&labelColor=232f3e)](LICENSE)
 
-[**Demo video**](#demo) · [**Writeup (PDF)**](docs/Andaaz_Se_Writeup.pdf) · [**Technical design**](docs/TECHNICAL_DESIGN.md) · [**PR/FAQ**](docs/PRFAQ.md) · [**API**](docs/API.md) · [**AWS setup**](docs/AWS_SETUP.md)
+[**Live demo**](https://100-49-146-43.sslip.io) · [**Demo video**](https://youtu.be/JHHL7Cs54aQ) · [**Project writeup (PDF)**](docs/Andaaz_Se_Writeup.pdf) · [**Technical design**](docs/TECHNICAL_DESIGN.md) · [**PR/FAQ**](docs/PRFAQ.md) · [**API**](docs/API.md) · [**AWS setup**](docs/AWS_SETUP.md)
 
 <img src="docs/assets/screenshots/01-home.png" alt="Andaaz Se home page" width="100%">
 
@@ -20,13 +20,24 @@
 
 ---
 
-## Demo
+## For judges: start here
 
-> **Demo video (under 3 minutes):** [https://youtu.be/JHHL7Cs54aQ](https://youtu.be/JHHL7Cs54aQ)
->
-> **Try it live:** [https://100-49-146-43.sslip.io](https://100-49-146-43.sslip.io). Browse every decoded recipe, scale it, switch to Hindi, hear it read aloud, download the PDF and make a share link. Decoding a new video calls real AWS services, so it asks for a demo passcode; judges will find it in the [project writeup](docs/Andaaz_Se_Writeup.pdf).
+| | |
+|---|---|
+| **Live demo** | **[https://100-49-146-43.sslip.io](https://100-49-146-43.sslip.io)** (works on desktop and mobile) |
+| **Demo passcode** | **`thodasa-2026`**, only needed to decode a *new* video. Browsing, servings scaling, Hindi, read-aloud, PDFs and share links are open to everyone |
+| **Demo video** (under 3 min) | [https://youtu.be/JHHL7Cs54aQ](https://youtu.be/JHHL7Cs54aQ) |
+| **Project writeup** (5-page PDF) | **[docs/Andaaz_Se_Writeup.pdf](docs/Andaaz_Se_Writeup.pdf)**, also as text in [docs/WRITEUP.md](docs/WRITEUP.md) |
+| **Technical design** | [docs/TECHNICAL_DESIGN.md](docs/TECHNICAL_DESIGN.md) · [PR/FAQ](docs/PRFAQ.md) · [API](docs/API.md) · [AWS setup](docs/AWS_SETUP.md) · [Deployment](deploy/README.md) |
 
----
+**The project writeup** ([PDF](docs/Andaaz_Se_Writeup.pdf)) is our full project writeup: who it's for, what it does, the product walkthrough, where each AWS service fits (with live status), how the decoding works, and what we learned. Read it first if you only have five minutes.
+
+**Try it in 2 minutes:**
+1. Open the live demo and pick **Carrot Halwa** (Dadi's gajar ka halwa) from *All recipes*.
+2. Open the **Andaaz decoded** tab: each *“thoda sa”* shows the frame, her words and the reasoning; click a timestamp to jump to that second of her video.
+3. Change servings, switch to **हिंदी** (Amazon Translate), press **Listen** on a step in **Method** to hear it read aloud (Amazon Polly), download the **Recipe card** PDF and create a **share link** (S3 pre-signed URL).
+4. Scroll to **Architecture**: the status lights show which AWS services the live server can call right now.
+5. To decode your own video, drop it in the search bar and enter the passcode above.
 
 ## The problem
 
@@ -152,7 +163,8 @@ andaaz-se/
 ├── recipe_pdf.py      A4 recipe card in English or Hindi (HTML → headless Chrome, so Devanagari renders)
 ├── process_all.py     batch decode from the command line
 ├── web/               front-end: index.html · app.js · styles.css (vanilla JS, GSAP, Lenis)
-├── infra/             least-privilege IAM policy
+├── infra/             least-privilege IAM policy for the app
+├── deploy/            EC2 deployment: setup script (user data), deployer IAM policy, guide
 ├── examples/          a real decoded recipe (carrot halwa) as JSON
 └── docs/              technical design · PR/FAQ · API · AWS setup · writeup PDF · diagrams · screenshots
 ```
@@ -163,6 +175,9 @@ andaaz-se/
 - **Hinglish.** Single-language transcription garbled mixed sentences; Transcribe's multi-language identification fixed it.
 - **Elders explain more than they cook.** Most of our family videos are Dadi _sitting and explaining_ with her hands, so the vision step reads gestures as well as pots.
 - **Bedrock access.** New accounts were blocked during the event; Strands' model-agnostic design meant switching providers took one setting, not a rewrite.
+- **Hidden IAM dependency.** Amazon Translate with `SourceLanguageCode="auto"` also needs `comprehend:DetectDominantLanguage`; we found it on the live server and added it to the role.
+- **HTTPS on mobile.** Phone browsers try HTTPS first, so a plain-IP link failed on phones. Caddy with a Let's Encrypt certificate fixed it without a domain purchase.
+- **Pre-signed URLs and role credentials.** On EC2 a share link is signed with the instance role's temporary credentials, so it lasts hours rather than the 7 days it lasts when signed with long-term keys. Fine for a demo; production would sign with a dedicated key or serve shares through CloudFront signed URLs.
 
 ## What's next
 
