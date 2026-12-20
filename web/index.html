@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Andaaz Se — the recipe she never wrote down</title>
+<meta name="description" content="Film Dadi explaining a recipe. Andaaz Se listens to her words, watches her hands, and turns “thoda sa” into a measured recipe card — in English or Hindi, read aloud, shareable. Built on AWS.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="stylesheet" href="/styles.css?v=35">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23131921'/><circle cx='16' cy='16' r='8' fill='%23ff9900'/></svg>">
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header class="hdr" id="nav">
+  <div class="hdr-top">
+    <a href="#top" class="logo" aria-label="Andaaz Se home"><span class="logo-mark"></span><span>andaaz<b>se</b></span></a>
+    <div class="hdr-deliver"><svg class="ic"><use href="#i-pin"/></svg><span><small>Cooking for</small><b>The whole family</b></span></div>
+    <label class="search" for="file">
+      <span class="search-cat">Video</span>
+      <span class="search-input">Drop Dadi’s cooking video here — Hindi, English or both</span>
+      <span class="search-btn" aria-hidden="true"><svg class="ic"><use href="#i-upload"/></svg></span>
+    </label>
+    <a class="hdr-link" href="#library"><small>Hello, family</small><b>Your recipes</b></a>
+    <a class="hdr-link" href="#architecture"><small>Built on</small><b>AWS</b></a>
+  </div>
+  <nav class="hdr-sub" id="navLinks">
+    <a href="#library" class="hl-strong"><svg class="ic"><use href="#i-menu"/></svg>All recipes</a>
+    <a href="#how">How it works</a><a href="#architecture">Architecture</a><a href="#studio">Decode a recipe</a>
+    <span class="hdr-sub-right">WINTERHACKS 2026 · winter recipes from our own kitchens</span>
+  </nav>
+</header>
+
+<main id="top">
+
+<!-- ================= HERO BANNER ================= -->
+<section class="banner" data-theme="light">
+  <div class="banner-img" style="background-image:url('https://images.unsplash.com/photo-1728910156510-77488f19b152?w=2000&q=80&auto=format&fit=crop')"></div>
+  <div class="banner-copy reveal">
+    <span class="pill-dark">New · Winter edition</span>
+    <h1>Dadi never measured.<br>Now you won’t have to guess.</h1>
+    <p>Film her explaining a recipe. Andaaz Se listens to her words, reads her hands, and turns <b>“thoda sa”</b> into a measured recipe card you can actually cook from.</p>
+    <div class="banner-cta"><a href="#studio" class="btn btn-yellow">Decode a family recipe</a><a href="#library" class="btn btn-glass">Browse recipes</a></div>
+  </div>
+</section>
+
+<!-- cards overlapping the banner, Amazon-home style -->
+<section class="tiles" data-theme="light">
+  <article class="tile tile-live reveal">
+    <h3>The andaaz, decoded</h3>
+    <figure class="shot" id="shot">
+      <div class="shot-media">
+        <img id="shotImg" alt="A frame from a family cooking video" src="/api/frame/ab8b2a735af4/18">
+        <div class="box" id="shotBox"><span id="shotBoxLabel">hands · gesturing</span></div>
+        <div class="caption"><time id="shotTime">0:18</time><span id="shotSaid" class="dev"></span></div>
+      </div>
+      <div class="shot-out">
+        <div><small>She said</small><b id="shotPhrase">thoda ghee</b></div>
+        <svg viewBox="0 0 40 12" class="shot-arrow" aria-hidden="true"><path d="M1 6h36M31 1l6 5-6 5"/></svg>
+        <div><small>Andaaz Se heard</small><b id="shotMeans">Around 2 tbsp of ghee</b></div>
+      </div>
+      <div class="shot-foot"><span class="conf" id="shotConf">likely</span><span id="shotTitle" class="muted">carrot halwa</span></div>
+    </figure>
+  </article>
+  <article class="tile reveal">
+    <h3>Fresh from family kitchens</h3>
+    <div class="quad" id="quad"></div>
+    <a class="tile-link" href="#library">See all recipes</a>
+  </article>
+  <article class="tile reveal">
+    <h3>Every amount, with proof</h3>
+    <div class="feature-img" style="background-image:url('https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=700&q=75&auto=format&fit=crop')"></div>
+    <ul class="ticks">
+      <li><svg class="ic"><use href="#i-check"/></svg>What she said, word for word</li>
+      <li><svg class="ic"><use href="#i-check"/></svg>The frame where her hands showed it</li>
+      <li><svg class="ic"><use href="#i-check"/></svg>A confidence level — never a guess dressed as fact</li>
+    </ul>
+    <a class="tile-link" href="#how">How it works</a>
+  </article>
+  <article class="tile reveal">
+    <h3>Made for the whole family</h3>
+    <div class="perks">
+      <div><svg class="ic"><use href="#i-globe"/></svg><b>हिंदी recipe card</b><small>Amazon Translate</small></div>
+      <div><svg class="ic"><use href="#i-volume"/></svg><b>Steps read aloud</b><small>Amazon Polly</small></div>
+      <div><svg class="ic"><use href="#i-users"/></svg><b>Scales to any servings</b><small>from 1 to 30</small></div>
+      <div><svg class="ic"><use href="#i-share"/></svg><b>Private share link</b><small>Amazon S3</small></div>
+    </div>
+    <a class="tile-link" href="#studio">Try it with your video</a>
+  </article>
+</section>
+
+<!-- ================= LIBRARY SHELF ================= -->
+<section class="shelf" id="library" data-theme="light">
+  <div class="shelf-head"><h2>Decoded this winter</h2><span class="muted">Real recipes, recorded by our dadi and aunt this week</span></div>
+  <div class="lib-grid" id="libGrid"><div class="lib-empty">Loading recipes…</div></div>
+  <p class="photo-note">Dish photos are serving suggestions from Unsplash. Every step photo inside a recipe comes from the cook’s own video.</p>
+</section>
+
+<!-- ================= HOW IT WORKS ================= -->
+<section class="how" id="how" data-theme="light">
+  <div class="sec-head"><h2>How a “thoda sa” becomes 2 tbsp</h2><span class="muted">A real run on 64 seconds of Dadi explaining gajar ka halwa. Every panel shows actual data.</span></div>
+  <div class="how-grid">
+    <ol class="how-steps" id="howSteps">
+      <li data-i="0" class="on"><span class="n">1</span><div><h3>Listen</h3><p>Amazon Transcribe catches Hindi and English in the same sentence, with timestamps.</p></div></li>
+      <li data-i="1"><span class="n">2</span><div><h3>Watch</h3><p>A frame every two seconds is read for gestures and utensils. Rekognition double-checks each step photo.</p></div></li>
+      <li data-i="2"><span class="n">3</span><div><h3>Reason</h3><p>A Strands agent matches what was said to what was shown, and rates how sure it is.</p></div></li>
+      <li data-i="3"><span class="n">4</span><div><h3>Deliver</h3><p>A recipe card that scales, speaks Hindi, reads aloud and shares privately.</p></div></li>
+    </ol>
+    <div class="panel" id="panel">
+      <div class="panel-bar"><span id="panelTitle">transcript.json</span><span class="how-bar"><i id="howBar"></i></span></div>
+      <div class="panel-body">
+        <div class="pv on" data-i="0" id="pvListen"></div>
+        <div class="pv" data-i="1" id="pvWatch"></div>
+        <div class="pv" data-i="2" id="pvReason"></div>
+        <div class="pv" data-i="3" id="pvDeliver"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ARCHITECTURE ================= -->
+<section class="arch" id="architecture" data-theme="light">
+  <div class="sec-head"><h2>Under the hood: a pipeline on AWS</h2><span class="muted">Each stage is cached and does one job. Status lights are checked live from this server.</span></div>
+  <div class="diagram" id="diagram"><svg viewBox="0 0 1200 520" id="archSvg" aria-label="Andaaz Se architecture"></svg></div>
+  <div class="arch-cards">
+    <div class="acard"><svg class="ic"><use href="#i-lock"/></svg><h4>Private by default</h4><p>Media stays in S3 with all public access blocked. Cards leave only through pre-signed links that expire in 7 days.</p></div>
+    <div class="acard"><svg class="ic"><use href="#i-layers"/></svg><h4>Cached at every stage</h4><p>Transcripts, frame notes, translations, voices and labels are stored per video. Re-opening a recipe costs nothing.</p></div>
+    <div class="acard"><svg class="ic"><use href="#i-spark"/></svg><h4>Model-agnostic agent</h4><p>Strands runs on Amazon Bedrock by default. Bedrock was blocked on our accounts this week, so the demo runs the same agent on Gemini.</p></div>
+    <div class="acard"><svg class="ic"><use href="#i-eye"/></svg><h4>Honest about doubt</h4><p>Every amount carries a confidence level and its evidence. Low confidence shows as “check”.</p></div>
+  </div>
+</section>
+
+<!-- ================= STUDIO ================= -->
+<section class="studio" id="studio" data-theme="light">
+  <div class="studio-card">
+    <div class="studio-copy">
+      <h2>Decode a family recipe</h2>
+      <p class="muted">Usually ready in about a minute.</p>
+      <ul class="tips-list">
+        <li><svg class="ic"><use href="#i-hand"/></svg><span><b>Hands in frame</b>, ingredients on the table.</span></li>
+        <li><svg class="ic"><use href="#i-eye"/></svg><span><b>Hold it up</b> when you say an amount — the katori, the spoon, “itna sa”.</span></li>
+        <li><svg class="ic"><use href="#i-mic"/></svg><span><b>Talk naturally</b> — Hindi, English or both.</span></li>
+        <li><svg class="ic"><use href="#i-clock"/></svg><span><b>1–10 minutes</b> works best.</span></li>
+      </ul>
+    </div>
+    <label class="drop" id="drop">
+      <input type="file" id="file" accept="video/*" hidden>
+      <span class="drop-icon"><svg class="ic"><use href="#i-upload"/></svg></span>
+      <b>Drop a cooking video</b>
+      <span class="muted">MP4, MOV or WEBM</span>
+      <span class="btn btn-yellow btn-sm drop-btn">Choose video</span>
+      <span class="drop-progress" hidden><span class="bar"><i></i></span><span class="label">Uploading…</span></span>
+    </label>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <a href="#top" class="foot-top">Back to top</a>
+  <div class="foot-main">
+    <div><span class="logo"><span class="logo-mark"></span><span>andaaz<b>se</b></span></span><p>The recipe she never wrote down.</p></div>
+    <div><h5>Built with</h5><p>Amazon S3 · Amazon Transcribe · Amazon Rekognition · Amazon Translate · Amazon Polly · Strands Agents</p></div>
+    <div><h5>Made for</h5><p>WINTERHACKS 2026 · WeMakeDevs × AWS Builder Center</p></div>
+  </div>
+  <div class="foot-base">Inspired by the Amazon look; not affiliated with Amazon. Food photography: Unsplash.</div>
+</footer>
+
+<!-- ================= TRACKER ================= -->
+<div class="overlay" id="tracker" data-lenis-prevent hidden>
+  <div class="track-card">
+    <p class="track-kicker">Your recipe is on its way</p>
+    <h3 id="trackTitle">Decoding…</h3>
+    <p class="track-eta" id="trackEta">Arriving in about a minute</p>
+    <ol class="track-stops" id="trackStops">
+      <li data-s="1"><span class="ring"></span><b>Listening</b><small>Transcribe</small></li>
+      <li data-s="2"><span class="ring"></span><b>Watching</b><small>Frames + vision</small></li>
+      <li data-s="3"><span class="ring"></span><b>Reasoning</b><small>Strands agent</small></li>
+      <li data-s="4"><span class="ring"></span><b>Packing</b><small>Rekognition · Translate</small></li>
+      <li data-s="5"><span class="ring"></span><b>Delivered</b><small>Recipe card</small></li>
+    </ol>
+    <ul class="track-log" id="trackLog"></ul>
+    <button class="btn btn-ghost btn-sm" id="trackClose" hidden>Close</button>
+  </div>
+</div>
+
+<!-- ================= RECIPE VIEW (product page) ================= -->
+<div class="recipe-view" id="recipeView" data-lenis-prevent hidden>
+  <div class="rv-bar">
+    <button class="rv-back" id="rvBack"><svg class="ic"><use href="#i-back"/></svg>Back to recipes</button>
+    <span class="logo logo-sm"><span class="logo-mark"></span><span>andaaz<b>se</b></span></span>
+  </div>
+  <div class="rv-scroll" id="rvScroll">
+    <div class="rv-hero">
+      <div class="rv-media"><video id="rvVideo" controls playsinline preload="metadata"></video><div class="rv-now" id="rvNow"></div></div>
+      <div class="rv-head">
+        <div class="rv-tags" id="rvTags"></div>
+        <h1 id="rvTitle"></h1>
+        <p class="rv-hi" id="rvHi"></p>
+        <p class="rv-sum" id="rvSum"></p>
+        <div class="rv-facts" id="rvFacts"></div>
+      </div>
+      <aside class="buybox">
+        <div class="bb-time" id="bbTime"></div>
+        <p class="bb-stock">Ready to cook</p>
+        <div class="bb-row"><span>Language</span>
+          <div class="seg" id="langSeg" role="group" aria-label="Language"><button class="on" data-lang="en">English</button><button data-lang="hi" class="dev-ui">हिंदी</button><i></i></div></div>
+        <div class="bb-row"><span>Servings</span>
+          <div class="serves"><button id="svMinus" aria-label="Fewer servings">−</button><output id="svOut">2</output><button id="svPlus" aria-label="More servings">+</button></div></div>
+        <a class="btn btn-yellow btn-block" id="rvDownload" href="#"><svg class="ic"><use href="#i-download"/></svg>Download recipe card</a>
+        <button class="btn btn-orange btn-block" id="rvShare"><svg class="ic"><use href="#i-share"/></svg>Share with family</button>
+        <ul class="bb-meta"><li><span>Decoded by</span><b>Andaaz Se on AWS</b></li><li><span>Card</span><b>A4 PDF with step photos</b></li><li><span>Share link</span><b>Private, 7 days</b></li></ul>
+      </aside>
+    </div>
+    <div class="rv-body">
+      <nav class="tabs" id="tabs" role="tablist">
+        <button class="on" data-tab="ing">Ingredients</button><button data-tab="method">Method</button>
+        <button data-tab="decoded">Andaaz decoded</button><button data-tab="pdf">Recipe card</button><i class="tab-ink"></i>
+      </nav>
+      <div class="panes">
+        <section class="pane on" data-pane="ing"><div class="ing-wrap"><ul class="ing" id="ingList"></ul><aside class="side" id="sideBox"></aside></div></section>
+        <section class="pane" data-pane="method"><ol class="method" id="methodList"></ol></section>
+        <section class="pane" data-pane="decoded"><div class="decoded-grid" id="decodedList"></div></section>
+        <section class="pane" data-pane="pdf"><div class="pdf-frame"><iframe id="pdfFrame" title="Recipe card PDF"></iframe></div></section>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- share sheet -->
+<div class="overlay" id="shareSheet" hidden>
+  <div class="sheet">
+    <h3>Share this recipe card</h3>
+    <p class="muted">A private Amazon S3 link to the PDF. It expires in 7 days.</p>
+    <div class="share-row"><input id="shareUrl" readonly><button class="btn btn-yellow btn-sm" id="shareCopy">Copy link</button></div>
+    <div class="share-actions"><a class="btn btn-ghost btn-sm" id="shareWa" target="_blank" rel="noopener">Send on WhatsApp</a><button class="btn btn-ghost btn-sm" id="shareClose">Done</button></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-hand" viewBox="0 0 24 24"><path d="M18 11V6a2 2 0 0 0-4 0v5M14 10V4a2 2 0 0 0-4 0v6M10 10.5V6a2 2 0 0 0-4 0v8a8 8 0 0 0 16 0v-3a2 2 0 0 0-4 0"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c1 3 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-6 1-9z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></symbol>
+    <symbol id="i-volume" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></symbol>
+    <symbol id="i-scan" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5zM3 13l9 5 9-5"/></symbol>
+  </defs>
+</svg>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="/app.js?v=35"></script>
+</body>
+</html>

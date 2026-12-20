@@ -1,0 +1,25 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# python
+.venv/
+__pycache__/
+*.pyc
+
+# local data: family videos and per-video caches stay on your machine
+uploads/
+work/
+*.mp4
+*.mov
+*.m4v
+*.webm
+*.mkv
+
+# editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+.claude/

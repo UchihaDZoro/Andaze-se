@@ -1,0 +1,45 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ProjectBucket",
+      "Effect": "Allow",
+      "Action": ["s3:CreateBucket", "s3:PutBucketPublicAccessBlock", "s3:ListBucket"],
+      "Resource": "arn:aws:s3:::andaaz-se-*"
+    },
+    {
+      "Sid": "ProjectObjects",
+      "Effect": "Allow",
+      "Action": ["s3:PutObject", "s3:GetObject"],
+      "Resource": "arn:aws:s3:::andaaz-se-*/*"
+    },
+    {
+      "Sid": "Transcribe",
+      "Effect": "Allow",
+      "Action": ["transcribe:StartTranscriptionJob", "transcribe:GetTranscriptionJob", "transcribe:ListTranscriptionJobs"],
+      "Resource": "*"
+    },
+    {
+      "Sid": "DeliverFeatures",
+      "Effect": "Allow",
+      "Action": [
+        "translate:TranslateText",
+        "translate:ListLanguages",
+        "polly:SynthesizeSpeech",
+        "polly:DescribeVoices",
+        "rekognition:DetectLabels",
+        "rekognition:ListCollections"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "BedrockModels",
+      "Effect": "Allow",
+      "Action": ["bedrock:InvokeModel", "bedrock:InvokeModelWithResponseStream"],
+      "Resource": [
+        "arn:aws:bedrock:*::foundation-model/*",
+        "arn:aws:bedrock:*:*:inference-profile/*"
+      ]
+    }
+  ]
+}

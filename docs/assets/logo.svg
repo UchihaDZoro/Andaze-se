@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 170" width="470" height="170" role="img" aria-label="andaaz se">
+  <rect width="470" height="170" rx="22" fill="#232f3e"/>
+  <text x="48" y="98" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="76" font-weight="700" letter-spacing="-3" fill="#ffffff">andaaz</text>
+  <text x="316" y="98" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="76" font-weight="700" letter-spacing="-3" fill="#ff9900">se</text>
+  <!-- the arrow: from the first "a" of andaaz to "se" -->
+  <path d="M62 118 C 160 158, 300 158, 392 116" fill="none" stroke="#ff9900" stroke-width="9" stroke-linecap="round"/>
+  <path d="M372 104 L 398 113 L 386 138" fill="none" stroke="#ff9900" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

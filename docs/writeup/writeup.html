@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Andaaz Se · WINTERHACKS 2026 writeup</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 0; }
+  :root { --navy:#131921; --navy2:#232f3e; --navy3:#37475a; --amz:#ff9900; --yellow:#ffd814; --ink:#0f1111; --muted:#565959; --line:#e3e6e6; --bg:#f3f4f4; --green:#067d62; --likely:#b45309; --check:#b12704; --link:#007185; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 400 9.6pt/1.45 Inter, "Noto Sans Devanagari", Segoe UI, sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { width: 210mm; height: 297mm; position: relative; overflow: hidden; page-break-after: always; background: #fff; }
+  .page:last-child { page-break-after: auto; }
+  .pad { padding: 10mm 16mm 0; }
+  .dev { font-family: "Noto Sans Devanagari", Inter, sans-serif; }
+  h1, h2, h3, h4 { margin: 0; letter-spacing: -.02em; }
+  h2 { font-size: 19pt; font-weight: 800; line-height: 1.15; }
+  h3 { font-size: 12pt; font-weight: 700; }
+  p { margin: 0 0 8px; }
+  .kicker { font-size: 8pt; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--amz); margin-bottom: 6px; }
+  .lead { font-size: 11.5pt; color: #333; }
+  .muted { color: var(--muted); }
+  /* header strip on content pages */
+  .strip { height: 15mm; background: var(--navy); display: flex; align-items: center; justify-content: space-between; padding: 0 16mm; color: #fff; }
+  .strip .mini-logo { height: 8.5mm; }
+  .strip span { font-size: 8pt; color: #c9d1d9; letter-spacing: .06em; }
+  .substrip { height: 2mm; background: var(--amz); }
+  .foot { position: absolute; bottom: 0; left: 0; right: 0; height: 11mm; display: flex; align-items: center; justify-content: space-between; padding: 0 16mm; font-size: 7.5pt; color: var(--muted); border-top: 1px solid var(--line); }
+  .foot b { color: var(--ink); }
+  /* cover */
+  .cover { background: var(--navy2); color: #fff; }
+  .cover .glow { position: absolute; right: -40mm; top: -40mm; width: 160mm; height: 160mm; border-radius: 50%; background: radial-gradient(circle, rgba(255,153,0,.28), rgba(255,153,0,0) 65%); }
+  .cover-top { padding: 18mm 18mm 0; position: relative; }
+  .cover-logo { width: 112mm; display: block; margin: 14mm 0 10mm -2mm; }
+  .cover h1 { font-size: 33pt; font-weight: 800; line-height: 1.06; letter-spacing: -.035em; max-width: 160mm; }
+  .cover h1 em { font-style: normal; color: var(--amz); }
+  .cover .sub { font-size: 12.5pt; color: #d5dbe1; margin-top: 7mm; max-width: 150mm; line-height: 1.5; }
+  .badges { display: flex; gap: 6px; margin-top: 8mm; flex-wrap: wrap; }
+  .badges span { font-size: 8pt; font-weight: 700; padding: 5px 10px; border-radius: 999px; border: 1px solid rgba(255,255,255,.25); color: #fff; }
+  .badges span.o { background: var(--amz); color: var(--navy); border-color: var(--amz); }
+  .cover-shot { position: absolute; left: 18mm; right: 18mm; bottom: 26mm; border-radius: 4mm; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,.5); border: 1.5mm solid #fff; }
+  .cover-shot img { width: 100%; display: block; }
+  .cover-foot { position: absolute; bottom: 9mm; left: 18mm; right: 18mm; display: flex; justify-content: space-between; font-size: 8pt; color: #aab4bf; }
+  /* blocks */
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; }
+  .card { border: 1px solid var(--line); border-radius: 3mm; padding: 3.5mm 4mm; background: #fff; }
+  .card.navy { background: var(--navy2); color: #fff; border: 0; }
+  .card.navy .muted { color: #b9c2cc; }
+  .card.tint { background: #fff8ec; border-color: #ffe0a8; }
+  .card h3 { margin-bottom: 2mm; }
+  .quote { border-left: 1.2mm solid var(--amz); padding: 3mm 5mm; background: var(--bg); border-radius: 0 2mm 2mm 0; font-size: 11pt; font-style: italic; margin: 4mm 0; }
+  .num { font-size: 18pt; font-weight: 800; color: var(--amz); line-height: 1; }
+  .ic { width: 7.5mm; height: 7.5mm; border-radius: 2mm; display: grid; place-items: center; background: var(--navy2); margin-bottom: 2mm; }
+  .ic svg { width: 5mm; height: 5mm; fill: none; stroke: var(--amz); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  table { width: 100%; border-collapse: collapse; font-size: 9pt; }
+  th { text-align: left; font-size: 7.5pt; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 700; padding: 1.8mm 2.5mm; border-bottom: 1.5px solid var(--ink); }
+  td { padding: 1.8mm 2.5mm; border-bottom: 1px solid var(--line); vertical-align: top; }
+  td b { font-weight: 700; }
+  .amt { color: var(--check); font-weight: 800; white-space: nowrap; }
+  .pill { display: inline-block; font-size: 7pt; font-weight: 800; letter-spacing: .05em; padding: 1.2mm 2.2mm; border-radius: 1.2mm; color: #fff; text-transform: uppercase; }
+  .sure { background: var(--green); } .likely { background: var(--likely); } .check { background: var(--check); }
+  .live { background: var(--green); } .ready { background: #6b7280; } .alt { background: var(--likely); }
+  .svc { font-weight: 700; white-space: nowrap; }
+  .shot { border-radius: 3mm; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 6px 18px rgba(15,17,17,.12); }
+  .shot img { width: 100%; display: block; height: 100mm; object-fit: cover; object-position: top; }
+  .cap { font-size: 8pt; color: var(--muted); margin-top: 2mm; }
+  .arch { border-radius: 3mm; overflow: hidden; }
+  .arch img { width: 100%; display: block; }
+  .flow { display: flex; align-items: stretch; gap: 2mm; margin: 4mm 0; }
+  .flow div { flex: 1; background: var(--navy2); color: #fff; border-radius: 2.5mm; padding: 3mm; font-size: 8.5pt; position: relative; }
+  .flow div b { display: block; font-size: 9.5pt; color: var(--amz); margin-bottom: 1mm; }
+  .flow div:not(:last-child)::after { content: ""; position: absolute; right: -2.6mm; top: 50%; border: 1.6mm solid transparent; border-left-color: var(--amz); transform: translateY(-50%); z-index: 2; }
+  ul.clean { margin: 0; padding: 0; list-style: none; }
+  ul.clean li { padding: 1.1mm 0 1.1mm 5mm; position: relative; border-bottom: 1px solid var(--line); }
+  ul.clean li:last-child { border: 0; }
+  ul.clean li::before { content: ""; position: absolute; left: 0; top: 3mm; width: 1.8mm; height: 1.8mm; border-radius: 50%; background: var(--amz); }
+  .signal { display: grid; grid-template-columns: 1fr 14mm 1fr 14mm 1fr; align-items: center; margin: 3mm 0 2mm; }
+  .signal .box { border-radius: 3mm; padding: 3mm; min-height: 28mm; }
+  .signal .arrow svg { width: 12mm; height: 8mm; stroke: var(--amz); stroke-width: 2.4; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .box.said { background: var(--bg); }
+  .box.shown { background: var(--bg); }
+  .box.out { background: var(--navy2); color: #fff; }
+  .box small { display: block; font-size: 7.5pt; text-transform: uppercase; letter-spacing: .1em; font-weight: 700; color: var(--muted); margin-bottom: 1.5mm; }
+  .box.out small { color: var(--amz); }
+  .box .big { font-size: 13pt; font-weight: 800; line-height: 1.25; }
+  .frame-img { width: 100%; height: 17mm; object-fit: cover; border-radius: 2mm; margin-bottom: 2mm; display: block; }
+  .closing { position: absolute; left: 0; right: 0; bottom: 11mm; background: var(--navy2); color: #fff; padding: 6mm 16mm; }
+  .closing h2 { font-size: 14pt; color: #fff; } .closing h2 em { font-style: normal; color: var(--amz); }
+</style>
+</head>
+<body>
+
+<!-- ===================== COVER ===================== -->
+<section class="page cover">
+  <div class="glow"></div>
+  <div class="cover-top">
+    <div class="kicker">WINTERHACKS 2026 · WeMakeDevs × AWS Builder Center</div>
+    <img class="cover-logo" src="../assets/logo.svg" alt="andaaz se">
+    <h1>Dadi never measured.<br><em>Now you won’t have to guess.</em></h1>
+    <p class="sub">Andaaz Se turns a family cooking video, in Hindi, English or both, into a measured, scalable recipe card. It listens to the cook’s words, reads her hands, and decodes every <b style="color:#ffd38a">“thoda sa”</b> into an amount you can cook with, with the evidence behind it.</p>
+    <div class="badges"><span class="o">Built on AWS</span><span>Amazon Transcribe</span><span>Amazon S3</span><span>Amazon Rekognition</span><span>Amazon Translate</span><span>Amazon Polly</span><span>Strands Agents</span></div>
+  </div>
+  <div class="cover-shot"><img src="../assets/screenshots/01-home.png" alt="Andaaz Se home page"></div>
+  <div class="cover-foot"><span>Project writeup</span><span>github.com/&lt;your-handle&gt;/andaaz-se</span></div>
+</section>
+
+<!-- ===================== 1. WHO & WHAT ===================== -->
+<section class="page">
+  <div class="strip"><img class="mini-logo" src="../assets/logo.svg" alt=""><span>01 · WHO IT’S FOR · WHAT IT DOES</span></div><div class="substrip"></div>
+  <div class="pad">
+    <div class="kicker">Who we built it for</div>
+    <h2>The grandchild a thousand kilometres from Dadi’s kitchen.</h2>
+    <p class="lead" style="margin-top:4mm">It’s December. You live away from home and crave the gajar ka halwa your Dadi makes every winter. You call and ask for the recipe, and you get this:</p>
+    <div class="quote">“Bas thoda sa ghee daalo, ek kilo gajar, aur chalate raho jab tak rang badal na jaye. Cheeni andaaz se.”</div>
+    <p>That’s love, not a recipe. Families now film these moments, but <b>a video still doesn’t tell you how much “thoda sa” is</b>. The amount lives in her hands and her katori, not in her words. Transcription alone can’t recover it, and a generic recipe generator would simply invent numbers that aren’t hers.</p>
+
+    <div class="grid3" style="margin:4mm 0">
+      <div class="card"><div class="num">1</div><h3 style="margin-top:2mm">Young people living away</h3><p class="muted">who want <i>their family’s</i> version of a dish, not the internet’s.</p></div>
+      <div class="card"><div class="num">2</div><h3 style="margin-top:2mm">Elders who cook by feel</h3><p class="muted">who explain with their hands and want their recipes to outlive them.</p></div>
+      <div class="card"><div class="num">3</div><h3 style="margin-top:2mm">The family group chat</h3><p class="muted">where the card ends up, in English or Hindi, for every generation.</p></div>
+    </div>
+
+    <div class="kicker">What it does</div>
+    <h2 style="font-size:17pt">Two signals, one timeline, one honest recipe.</h2>
+    <div class="signal">
+      <div class="box said"><small>What she said · Transcribe</small><span class="dev big">थोड़ा घी नाकेंगे</span><p class="muted" style="margin-top:2mm;font-size:8.5pt">“thoda ghee” at 0:18, transcribed with Hindi + English identification</p></div>
+      <div class="arrow"><svg viewBox="0 0 40 24"><path d="M2 12h34M28 4l8 8-8 8"/></svg></div>
+      <div class="box shown"><small>What she showed · vision</small><img class="frame-img" src="../assets/frame-thoda-ghee.jpg" alt=""><span style="font-size:8.5pt">hands moving and gesturing, frame 0:18</span></div>
+      <div class="arrow"><svg viewBox="0 0 40 24"><path d="M2 12h34M28 4l8 8-8 8"/></svg></div>
+      <div class="box out"><small>Andaaz Se heard</small><span class="big">≈ 2 tbsp ghee</span><p style="margin-top:2mm"><span class="pill likely">likely</span></p><p style="font-size:8pt;color:#b9c2cc">evidence + timestamp kept with the amount</p></div>
+    </div>
+
+    <div class="grid2" style="margin-top:3mm">
+      <ul class="clean">
+        <li><b>Thoda-sa decoder.</b> Every vague phrase becomes a measurable estimate with a confidence level.</li>
+        <li><b>Every line links to the video.</b> Tap a timestamp to watch her say it.</li>
+        <li><b>Scales to any servings</b> (1–30) in kitchen units: ¾ cup, not 0.73 cup.</li>
+        <li><b>A4 recipe card</b> with a photo of each step taken from her own video.</li>
+      </ul>
+      <ul class="clean">
+        <li><b>Hindi recipe card</b> for the elders, via Amazon Translate.</li>
+        <li><b>Steps read aloud</b> in a neural Hindi voice, via Amazon Polly.</li>
+        <li><b>Private share link</b> for WhatsApp: an S3 pre-signed URL that expires in 7 days.</li>
+        <li><b>Honest about doubt.</b> Low-confidence amounts are flagged <span class="pill check">check</span>.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span><b>Andaaz Se</b> · the recipe she never wrote down</span><span>2</span></div>
+</section>
+
+<!-- ===================== 2. PRODUCT ===================== -->
+<section class="page">
+  <div class="strip"><img class="mini-logo" src="../assets/logo.svg" alt=""><span>02 · THE PRODUCT</span></div><div class="substrip"></div>
+  <div class="pad">
+    <div class="kicker">The experience</div>
+    <h2>Shop for a recipe the way you shop on Amazon.</h2>
+    <p class="lead" style="margin:3mm 0 5mm">Drop a video into the search-style bar and an order tracker follows it, <b>Listening → Watching → Reasoning → Packing → Delivered</b>, in about a minute. The recipe opens as a product page: the video, the details, and a buy box to scale, switch language, download and share.</p>
+    <div class="shot"><img src="../assets/screenshots/02-recipe-page.png" alt="Recipe page"></div>
+    <p class="cap">The recipe page for carrot halwa, decoded from 63 seconds of Dadi sitting and explaining. Every amount shows what she said, a confidence badge and a jump-to-moment button.</p>
+
+    <h3 style="margin:4mm 0 1.5mm">A real decode: gajar ka halwa (serves 4, ~65 min)</h3>
+    <table>
+      <tr><th>Amount</th><th>Ingredient</th><th>She said</th><th>Confidence</th><th>At</th></tr>
+      <tr><td class="amt">1 kg</td><td><b>Carrot</b> <span class="dev muted">गाजर</span></td><td><i>“1 kg gajar”</i></td><td><span class="pill sure">sure</span></td><td>0:06</td></tr>
+      <tr><td class="amt">~2 tbsp</td><td><b>Ghee</b> <span class="dev muted">घी</span></td><td><i>“thoda ghee”</i></td><td><span class="pill likely">likely</span></td><td>0:18</td></tr>
+      <tr><td class="amt">1 L</td><td><b>Milk</b> <span class="dev muted">दूध</span></td><td><i>“1L dudh”</i></td><td><span class="pill sure">sure</span></td><td>0:22</td></tr>
+      <tr><td class="amt">1 cup</td><td><b>Sugar</b> <span class="dev muted">चीनी</span></td><td><i>“thodi zaroorat padti chini”</i></td><td><span class="pill likely">likely</span></td><td>0:29</td></tr>
+      <tr><td class="amt">a handful</td><td><b>Dry fruits</b> (cashews, almonds)</td><td><i>“kaju, badam”</i></td><td><span class="pill check">check</span></td><td>0:38</td></tr>
+      <tr><td class="amt">4–5 pieces</td><td><b>Cardamom</b> <span class="dev muted">इलायची</span></td><td><i>“ilaichi”</i></td><td><span class="pill check">check</span></td><td>0:42</td></tr>
+    </table>
+    <p class="cap">Taken unedited from <code>examples/carrot-halwa/recipe.json</code>. The agent didn’t invent a number for the dry fruits; it marked them for the cook to check.</p>
+  </div>
+  <div class="foot"><span><b>Andaaz Se</b> · the recipe she never wrote down</span><span>3</span></div>
+</section>
+
+<!-- ===================== 3. AWS ===================== -->
+<section class="page">
+  <div class="strip"><img class="mini-logo" src="../assets/logo.svg" alt=""><span>03 · WHERE AWS FITS</span></div><div class="substrip"></div>
+  <div class="pad">
+    <div class="kicker">Architecture</div>
+    <h2>A pipeline on AWS, not a prompt.</h2>
+    <p class="lead" style="margin:3mm 0 4mm">Each stage does one job and caches its output per video, so re-opening, rescaling or re-sharing a recipe never pays for AI twice.</p>
+    <div class="arch"><img src="../assets/architecture.svg" alt="Architecture diagram"></div>
+    <table style="margin-top:5mm">
+      <tr><th>Service</th><th>Role in Andaaz Se</th><th>Configuration</th><th>Status</th></tr>
+      <tr><td class="svc">Amazon S3</td><td>Private media bucket; shared cards</td><td>Block Public Access on; pre-signed GET, 7 days</td><td><span class="pill live">live</span></td></tr>
+      <tr><td class="svc">Amazon Transcribe</td><td>Hindi + English speech with timestamps</td><td><code>IdentifyMultipleLanguages</code>, hi-IN + en-IN</td><td><span class="pill live">live</span></td></tr>
+      <tr><td class="svc">Strands Agents</td><td>Aligns speech with vision; <code>look_closer</code> tool</td><td>Pydantic structured output, ≤ 3 tool calls</td><td><span class="pill live">live</span></td></tr>
+      <tr><td class="svc">Amazon Rekognition</td><td>Confirms what each step photo shows</td><td><code>DetectLabels</code>, 25 labels, ≥ 62% confidence</td><td><span class="pill ready">built</span></td></tr>
+      <tr><td class="svc">Amazon Translate</td><td>Full Hindi recipe card</td><td>en → hi, 8 fields in parallel, cached</td><td><span class="pill ready">built</span></td></tr>
+      <tr><td class="svc">Amazon Polly</td><td>Each step read aloud</td><td>Neural voice <i>Kajal</i>, hi-IN / en-IN</td><td><span class="pill ready">built</span></td></tr>
+      <tr><td class="svc">Amazon Bedrock</td><td>Default models: Nova Pro (vision), Claude (agent)</td><td>Cross-region inference profiles</td><td><span class="pill alt">default</span></td></tr>
+    </table>
+    <p class="cap" style="margin-top:3mm"><b>Honest status.</b> <span class="pill live">live</span> ran on our AWS account during the hackathon. <span class="pill ready">built</span> is fully implemented in <code>aws_extras.py</code> and switches on once its IAM permission is attached; until then the app skips it with a clear message, and the UI shows a live status light per service. Bedrock returned “Operation not allowed” on our new accounts, so the demo runs the same Strands agent on Gemini with one setting.</p>
+  </div>
+  <div class="foot"><span><b>Andaaz Se</b> · the recipe she never wrote down</span><span>4</span></div>
+</section>
+
+<!-- ===================== 4. ENGINEERING ===================== -->
+<section class="page">
+  <div class="strip"><img class="mini-logo" src="../assets/logo.svg" alt=""><span>04 · ENGINEERING · WHAT’S NEXT</span></div><div class="substrip"></div>
+  <div class="pad">
+    <div class="kicker">How a “thoda sa” becomes 2 tbsp</div>
+    <h2 style="font-size:17pt">Five stages, each cached, each with one job.</h2>
+    <div class="flow">
+      <div><b>1 · Ingest</b>ffmpeg: 16 kHz audio and one frame every 2 s</div>
+      <div><b>2 · Listen</b>S3 + Transcribe, Hindi and English in one sentence</div>
+      <div><b>3 · Watch</b>Batched vision notes: gesture, utensil, heat, food</div>
+      <div><b>4 · Reason</b>Strands agent aligns both; zooms with look_closer</div>
+      <div><b>5 · Deliver</b>Rekognition · Translate · Polly · PDF · S3 link</div>
+    </div>
+
+    <div class="grid2" style="margin-top:5mm">
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/></svg></div>
+        <h3>Grounding, not guessing</h3>
+        <p class="muted">Physical anchors (steel katori ≈ 150 ml, chammach ≈ 1 tbsp, chutki ≈ ⅛ tsp, mutthi ≈ 30–40 g). Never invent an ingredient that wasn’t said or seen. Every amount carries a timestamp and evidence.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
+        <h3>Private by default</h3>
+        <p class="muted">Public access blocked on the bucket. Sharing is one object behind a 7-day pre-signed URL. Least-privilege IAM policy in the repo. IDs validated against path traversal.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div>
+        <h3>Graceful degradation</h3>
+        <p class="muted">A missing IAM permission turns into a plain message and a grey status light, not a crash. Model quota errors rotate to the next model with back-off.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+        <h3>About $0.30 per recipe, paid once</h3>
+        <p class="muted">For a 5-minute video: Transcribe ≈ $0.12, models ≈ $0.05–0.15, Rekognition, Translate, Polly and S3 a few cents. Every later view is served from cache.</p>
+      </div>
+    </div>
+
+    <div class="grid2" style="margin-top:4mm">
+      <div>
+        <div class="kicker">Challenges</div>
+        <ul class="clean">
+          <li><b>Amounts live in gestures.</b> Solved by pairing speech with frame notes and a <code>look_closer</code> tool.</li>
+          <li><b>Hinglish.</b> Single-language transcription garbled mixed sentences; multi-language identification fixed it.</li>
+          <li><b>Elders explain more than they cook.</b> The vision step reads gestures as well as pots.</li>
+          <li><b>Bedrock access.</b> Strands’ model-agnostic design made switching providers one setting.</li>
+        </ul>
+      </div>
+      <div>
+        <div class="kicker">What’s next</div>
+        <ul class="clean">
+          <li><b>Serverless:</b> S3 → EventBridge → Step Functions, ffmpeg on Fargate, agent on AgentCore Runtime.</li>
+          <li><b>Bedrock + Guardrails</b> as the default runtime once access is enabled.</li>
+          <li><b>Family cookbook</b> across many videos, with Cognito family accounts.</li>
+          <li><b>Calibration:</b> learn that “Dadi’s katori” is 180 ml from user corrections.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="closing">
+    <h2>Recipes outlive us only if someone writes them down. <em>Andaaz Se writes them down.</em></h2>
+    <p style="margin:2mm 0 0;color:#c9d1d9;font-size:9pt">Code, technical design, PR/FAQ and API: github.com/&lt;your-handle&gt;/andaaz-se · Demo video: &lt;add link&gt;</p>
+  </div>
+  <div class="foot"><span><b>Andaaz Se</b> · WINTERHACKS 2026 · inspired by the Amazon look, not affiliated with Amazon</span><span>5</span></div>
+</section>
+</body>
+</html>

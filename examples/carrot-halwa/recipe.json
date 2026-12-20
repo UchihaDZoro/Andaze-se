@@ -1,0 +1,154 @@
+{
+ "title": "Carrot Halwa",
+ "title_hi": "गाजर का हलवा",
+ "serves": 4,
+ "total_minutes": 65,
+ "summary": "A simple and comforting carrot halwa made with grated carrots, milk, ghee, sugar, and dry fruits, then set on a plate.",
+ "ingredients": [
+  {
+   "name": "Carrot",
+   "name_hi": "गाजर",
+   "qty": 1.0,
+   "unit": "kg",
+   "display": "1 kg",
+   "original_phrase": "1 kg gajar",
+   "confidence": "high",
+   "t": 6.0,
+   "evidence": "The cook explicitly says '1 kg gajar'"
+  },
+  {
+   "name": "Ghee",
+   "name_hi": "घी",
+   "qty": 2.0,
+   "unit": "tbsp",
+   "display": "~2 tbsp",
+   "original_phrase": "thoda ghee",
+   "confidence": "medium",
+   "t": 18.0,
+   "evidence": "The cook mentions 'thoda ghee' and gestures with a cupped palm around 20-22s"
+  },
+  {
+   "name": "Milk",
+   "name_hi": "दूध",
+   "qty": 1.0,
+   "unit": "L",
+   "display": "1 L",
+   "original_phrase": "1L dudh",
+   "confidence": "high",
+   "t": 22.0,
+   "evidence": "The cook explicitly says '1L dudh'"
+  },
+  {
+   "name": "Sugar",
+   "name_hi": "चीनी",
+   "qty": 1.0,
+   "unit": "cup",
+   "display": "1 cup",
+   "original_phrase": "chini",
+   "confidence": "medium",
+   "t": 29.0,
+   "evidence": "The cook mentions 'chini' (sugar) as needed after milk reduces"
+  },
+  {
+   "name": "Assorted Dry Fruits (Cashews, Almonds, etc.)",
+   "name_hi": "काजू, बादाम",
+   "qty": null,
+   "unit": "pieces",
+   "display": "a handful",
+   "original_phrase": "kaju, badam",
+   "confidence": "low",
+   "t": 38.0,
+   "evidence": "The cook mentions 'kaju, badam' (cashews, almonds)"
+  },
+  {
+   "name": "Cardamom",
+   "name_hi": "इलायची",
+   "qty": 4.0,
+   "unit": "pieces",
+   "display": "4-5 pieces",
+   "original_phrase": "ilaichi",
+   "confidence": "low",
+   "t": 42.0,
+   "evidence": "The cook mentions 'choli / ilaichi' (cardamom)"
+  }
+ ],
+ "steps": [
+  {
+   "n": 1,
+   "instruction": "Clean 1 kg of carrots thoroughly, peel/scrape them, and grate them.",
+   "original_quote": null,
+   "t_start": 6.0,
+   "t_end": 14.0,
+   "heat": null,
+   "done_when": "Carrots are clean and grated.",
+   "approx_minutes": 5.0
+  },
+  {
+   "n": 2,
+   "instruction": "Take a kadhai, add the grated carrots and some ghee (~2 tbsp), and stir well.",
+   "original_quote": null,
+   "t_start": 14.0,
+   "t_end": 22.0,
+   "heat": "Medium",
+   "done_when": "Grated carrots are cooked in ghee for a bit.",
+   "approx_minutes": 15.0
+  },
+  {
+   "n": 3,
+   "instruction": "Pour in 1 liter of milk, stir well, and let it cook until the milk is completely reduced.",
+   "original_quote": null,
+   "t_start": 22.0,
+   "t_end": 29.0,
+   "heat": "Medium-Low",
+   "done_when": "Milk is fully absorbed/reduced into the carrots.",
+   "approx_minutes": 30.0
+  },
+  {
+   "n": 4,
+   "instruction": "Add sugar as needed, stir well, then add cashews, almonds, and cardamom.",
+   "original_quote": null,
+   "t_start": 29.0,
+   "t_end": 46.0,
+   "heat": "Medium",
+   "done_when": "Sugar dissolves and blends into the halwa.",
+   "approx_minutes": 10.0
+  },
+  {
+   "n": 5,
+   "instruction": "Transfer the cooked halwa onto a plate (thali), spread/level it out, and let it cool or place it in the fridge to set into a firm dessert/barfi form.",
+   "original_quote": null,
+   "t_start": 46.0,
+   "t_end": 62.0,
+   "heat": null,
+   "done_when": "Halwa is set on a plate and cooled/refrigerated.",
+   "approx_minutes": 5.0
+  }
+ ],
+ "category": "Sweet",
+ "difficulty": "Easy",
+ "equipment": [
+  "कढाई (Kadhai)",
+  "थाली (Plate/Tray)"
+ ],
+ "vague_moments": [
+  {
+   "t": 18.0,
+   "phrase": "thoda ghee",
+   "meaning": "Around 2 tablespoons of ghee",
+   "confidence": "medium",
+   "evidence": "The cook says 'thoda ghee' around 18s and gestures with hands."
+  },
+  {
+   "t": 29.0,
+   "phrase": "thodi zaroorat padti chini",
+   "meaning": "About 1 cup of sugar, adjusted to taste",
+   "confidence": "medium",
+   "evidence": "The cook says 'thodi zaroorat padti chini' around 29s."
+  }
+ ],
+ "tips": [
+  "Grate the carrots evenly for a smooth halwa texture.",
+  "Let the milk reduce completely before adding sugar for the best richness.",
+  "Spread the finished halwa on a plate and chill it in the fridge if you want to set it into a sliceable sweet."
+ ]
+}
