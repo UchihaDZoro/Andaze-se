@@ -5,6 +5,8 @@ Run:  python server.py          (then open http://localhost:8000)
 from __future__ import annotations
 
 import hashlib
+import hmac
+import os
 import json
 import re
 import threading
@@ -12,7 +14,7 @@ import time
 import traceback
 from pathlib import Path
 
-from fastapi import FastAPI, File, HTTPException, UploadFile
+from fastapi import FastAPI, File, HTTPException, Request, UploadFile
 from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 
@@ -28,6 +30,15 @@ UPLOADS.mkdir(exist_ok=True)
 pipeline.WORK.mkdir(exist_ok=True)
 
 app = FastAPI(title="Andaaz Se")
+
+# Uploads cost money (Transcribe + model calls), so a public deployment can require a passcode.
+UPLOAD_PASSCODE = os.getenv("UPLOAD_PASSCODE", "")
+MAX_UPLOAD_MB = int(os.getenv("MAX_UPLOAD_MB", "300"))
+
+
+def _check_passcode(request: Request) -> None:
+    if UPLOAD_PASSCODE and not hmac.compare_digest(request.headers.get("x-passcode", ""), UPLOAD_PASSCODE):
+        raise HTTPException(401, "Decoding a new video needs the demo passcode.")
 
 # --------------------------------------------------------------------------- job tracking
 JOBS: dict[str, dict] = {}
@@ -45,10 +56,20 @@ def _source(vid: str) -> Path:
     src = pipeline.WORK / _safe_id(vid) / "source.txt"
     if not src.exists():
         raise HTTPException(404, "Unknown video")
-    p = Path(src.read_text(encoding="utf-8"))
+    p = _resolve_source(src.read_text(encoding="utf-8"))
     if not p.exists():
         raise HTTPException(404, "Video file missing")
     return p
+
+
+def _resolve_source(text: str) -> Path:
+    """source.txt holds the absolute path where the video was saved. If the project moved
+    (e.g. from a Windows laptop to a Linux server), fall back to the same file name in uploads/."""
+    from pathlib import PureWindowsPath
+    p = Path(text.strip())
+    if p.exists():
+        return p
+    return UPLOADS / PureWindowsPath(text.strip()).name
 
 
 def _run_job(vid: str, video: Path):
@@ -109,7 +130,7 @@ def _probe() -> dict:
 
 @app.get("/api/meta")
 def meta():
-    return {"provider": pipeline.PROVIDER, "aws": _probe(),
+    return {"provider": pipeline.PROVIDER, "aws": _probe(), "upload_locked": bool(UPLOAD_PASSCODE),
             "services": ["Amazon S3", "Amazon Transcribe", "Strands Agents", "Amazon Translate", "Amazon Polly",
                          "Amazon Rekognition", "Amazon Bedrock" if pipeline.PROVIDER == "bedrock" else "Gemini (via Strands)"]}
 
@@ -139,7 +160,7 @@ def recipes():
         d = rp.parent
         try:
             r = json.loads(rp.read_text(encoding="utf-8"))
-            src = Path((d / "source.txt").read_text(encoding="utf-8"))
+            src = _resolve_source((d / "source.txt").read_text(encoding="utf-8"))
             if not src.exists():
                 continue
             thumb_t = r["steps"][min(1, len(r["steps"]) - 1)]["t_start"] if r.get("steps") else 0
@@ -157,7 +178,8 @@ def recipes():
 
 
 @app.post("/api/upload")
-async def upload(file: UploadFile = File(...)):
+async def upload(request: Request, file: UploadFile = File(...)):
+    _check_passcode(request)
     name = Path(file.filename or "video.mp4").name
     if not re.search(r"\.(mp4|mov|m4v|webm|mkv)$", name, re.I):
         raise HTTPException(400, "Please upload a video file (mp4, mov, webm, mkv)")
@@ -166,6 +188,9 @@ async def upload(file: UploadFile = File(...)):
     with open(tmp, "wb") as f:
         while chunk := await file.read(1 << 20):
             f.write(chunk)
+            if f.tell() > MAX_UPLOAD_MB << 20:
+                f.close(); tmp.unlink(missing_ok=True)
+                raise HTTPException(413, f"Please keep videos under {MAX_UPLOAD_MB} MB")
             if f.tell() <= 8 << 20:
                 h.update(chunk)
     dest = UPLOADS / f"{h.hexdigest()[:8]}_{name}"
@@ -182,10 +207,11 @@ async def upload(file: UploadFile = File(...)):
 
 
 @app.post("/api/process/{vid}")
-def process(vid: str):
+def process(vid: str, request: Request):
     video = _source(vid)
     if (pipeline.WORK / vid / "recipe.json").exists():
         return {"id": vid, "done": True, "stage": 5}
+    _check_passcode(request)
     with LOCK:
         job = JOBS.get(vid)
         if not job or (job["done"] and job.get("error")):
@@ -300,4 +326,4 @@ app.mount("/", StaticFiles(directory=WEB, html=True), name="web")
 
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run(app, host="127.0.0.1", port=8000, log_level="warning")
+    uvicorn.run(app, host=os.getenv("HOST", "127.0.0.1"), port=int(os.getenv("PORT", "8000")), log_level="warning")

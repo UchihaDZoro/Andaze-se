@@ -22,7 +22,9 @@
 
 ## Demo
 
-> **Demo video (under 3 minutes):** _add your YouTube link here_
+> **Demo video (under 3 minutes):** [https://youtu.be/JHHL7Cs54aQ](https://youtu.be/JHHL7Cs54aQ)
+>
+> **Try it live:** [http://100.49.146.43](http://100.49.146.43). Browse every decoded recipe, scale it, switch to Hindi, hear it read aloud, download the PDF and make a share link. Decoding a new video calls real AWS services, so it asks for a demo passcode; judges will find it in the [project writeup](docs/Andaaz_Se_Writeup.pdf).
 
 ---
 
@@ -106,10 +108,11 @@ Full details, including the decoding algorithm, data model, failure modes, cost 
 | Hindi card | **Amazon Translate** | The whole recipe (steps, cues, tips) for family members who read Hindi |
 | Read aloud | **Amazon Polly** | Neural `hi-IN` voice (Kajal) reads each step while your hands are busy |
 | Sharing | **S3 pre-signed URLs** | Share the PDF on WhatsApp without making anything public |
+| Hosting | **Amazon EC2** + IAM role + **SSM Parameter Store** | One instance, no keys on disk; the Gemini key and demo passcode are SecureString parameters |
 | Agent framework | **Strands Agents** (AWS open source) | Model-agnostic agent loop, `@tool` for `look_closer`, Pydantic structured output |
 | Models | **Amazon Bedrock** (Nova Pro for vision, Claude for the agent) | Default provider; switching is one environment variable |
 
-> **Honest status from the hackathon week.** S3, Transcribe and S3 sharing ran live on our account. Translate, Polly and Rekognition are fully implemented ([`aws_extras.py`](aws_extras.py)); when an IAM user lacks a permission, the app says so and skips that step instead of failing. The architecture panel in the UI shows **live status lights** probed from the server. Amazon Bedrock returned `Operation not allowed` on both our new accounts during the event, so the demo runs **the same Strands agent on Gemini** (`MODEL_PROVIDER=gemini`). With Bedrock enabled it runs on Bedrock with no code change.
+> **Status.** S3, Transcribe, Rekognition, Translate, Polly and S3 sharing all run live in the deployed demo on **Amazon EC2**, with an IAM instance role (no access keys on the server) and secrets in **SSM Parameter Store** (see [`deploy/`](deploy/)). When a permission is missing, the app says so and skips that step instead of failing. The architecture panel in the UI shows **live status lights** probed from the server. Amazon Bedrock returned `Operation not allowed` on both our new accounts during the event, so the demo runs **the same Strands agent on Gemini** (`MODEL_PROVIDER=gemini`). With Bedrock enabled it runs on Bedrock with no code change.
 
 ## Run it locally
 

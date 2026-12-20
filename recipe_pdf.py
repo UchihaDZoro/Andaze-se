@@ -186,6 +186,7 @@ def build_pdf(out: Path, recipe: dict, serves: int | None = None) -> Path:
     prof = Path(tempfile.gettempdir()) / "andaaz-se-pdf-profile"
     subprocess.run([browser, "--headless=new", "--disable-gpu", "--no-pdf-header-footer",
                     "--no-first-run", "--disable-extensions",
+                    *(["--no-sandbox", "--disable-dev-shm-usage"] if os.name != "nt" else []),
                     f"--user-data-dir={prof}", f"--print-to-pdf={pdf_path}",
                     html_path.resolve().as_uri()],
                    capture_output=True, timeout=120)

@@ -243,15 +243,30 @@
   drop.addEventListener("drop", (e) => { const f = e.dataTransfer.files[0]; if (f) upload(f); });
   file.addEventListener("change", () => file.files[0] && upload(file.files[0]));
 
-  function upload(f) {
+  // Passcode for public deployments (server sets upload_locked in /api/meta).
+  let uploadLocked = false;
+  api("/api/meta").then((r) => r.json()).then((m) => (uploadLocked = !!m.upload_locked)).catch(() => {});
+  const passcode = () => sessionStorage.getItem("andaazPass") || "";
+  function askPasscode() {
+    return new Promise((resolve) => {
+      const sh = $("#passSheet"), inp = $("#passInput");
+      sh.hidden = false; inp.value = ""; setTimeout(() => inp.focus(), 50);
+      const done = (v) => { sh.hidden = true; $("#passForm").onsubmit = null; $("#passCancel").onclick = null; resolve(v); };
+      $("#passForm").onsubmit = (e) => { e.preventDefault(); const v = inp.value.trim(); if (v) sessionStorage.setItem("andaazPass", v); done(v); };
+      $("#passCancel").onclick = () => done("");
+    });
+  }
+  async function upload(f) {
     if (!/^video\//.test(f.type) && !/\.(mp4|mov|m4v|webm|mkv)$/i.test(f.name)) return toast("Please choose a video file");
+    if (uploadLocked && !passcode() && !(await askPasscode())) { file.value = ""; return; }
     const prog = $(".drop-progress", drop), bar = $(".bar i", prog), label = $(".label", prog);
     prog.hidden = false; bar.style.width = "0%"; label.textContent = `Uploading ${f.name}…`;
     const fd = new FormData(); fd.append("file", f);
-    const xhr = new XMLHttpRequest(); xhr.open("POST", "/api/upload");
+    const xhr = new XMLHttpRequest(); xhr.open("POST", "/api/upload"); xhr.setRequestHeader("X-Passcode", passcode());
     xhr.upload.onprogress = (e) => { if (e.lengthComputable) bar.style.width = `${(e.loaded / e.total) * 100}%`; };
     xhr.onload = () => {
       prog.hidden = true; file.value = "";
+      if (xhr.status === 401) { sessionStorage.removeItem("andaazPass"); return toast("That passcode didn’t work. Try again."); }
       if (xhr.status !== 200) return toast(JSON.parse(xhr.responseText || "{}").detail || "Upload failed");
       const res = JSON.parse(xhr.responseText);
       res.ready ? openRecipe(res.id) : track(res.id, f.name);
@@ -269,7 +284,7 @@
     const ov = $("#tracker");
     $("#trackTitle").textContent = name.replace(/^[0-9a-f]{8}_/, "").replace(/\.\w+$/, "");
     $("#trackLog").innerHTML = ""; $("#trackClose").hidden = true; ov.hidden = false; setStage(1);
-    try { await api(`/api/process/${id}`, { method: "POST" }); } catch { return fail("Couldn’t start processing"); }
+    try { await api(`/api/process/${id}`, { method: "POST", headers: { "X-Passcode": passcode() } }); } catch { return fail("Couldn’t start processing"); }
     let seen = 0;
     const poll = async () => {
       let s; try { s = await (await api(`/api/status/${id}`)).json(); } catch { return setTimeout(poll, 2000); }
