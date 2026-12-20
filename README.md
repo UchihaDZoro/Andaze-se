@@ -116,7 +116,7 @@ Full details, including the decoding algorithm, data model, failure modes, cost 
 **Requirements:** Python 3.10+, `ffmpeg` on PATH, Google Chrome or Edge (renders the PDF), and AWS credentials (`aws configure`) for `us-east-1`.
 
 ```bash
-git clone https://github.com/<you>/andaaz-se.git && cd andaaz-se
+git clone https://github.com/UchihaDZoro/Andaze-se.git && cd Andaze-se
 python -m venv .venv
 # Windows: .venv\Scripts\activate     macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt

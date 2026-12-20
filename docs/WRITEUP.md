@@ -29,4 +29,4 @@ The result is a recipe page that works like an Amazon product page. Every amount
 
 Each stage is cached per video, so a recipe costs about $0.30 once and every later view is free. S3, Transcribe and sharing ran live during the hackathon. Rekognition, Translate and Polly are fully implemented and switch on with their IAM permission, which the UI shows as live status lights. Bedrock was blocked on our new accounts, so the demo runs the same Strands agent on Gemini with one setting.
 
-**Repo:** github.com/&lt;your-handle&gt;/andaaz-se · **Demo:** &lt;video link&gt;
+**Repo:** github.com/UchihaDZoro/Andaze-se · **Demo:** &lt;video link&gt;
