@@ -24,7 +24,7 @@
 
 > **Demo video (under 3 minutes):** [https://youtu.be/JHHL7Cs54aQ](https://youtu.be/JHHL7Cs54aQ)
 >
-> **Try it live:** [http://100.49.146.43](http://100.49.146.43). Browse every decoded recipe, scale it, switch to Hindi, hear it read aloud, download the PDF and make a share link. Decoding a new video calls real AWS services, so it asks for a demo passcode; judges will find it in the [project writeup](docs/Andaaz_Se_Writeup.pdf).
+> **Try it live:** [https://100-49-146-43.sslip.io](https://100-49-146-43.sslip.io). Browse every decoded recipe, scale it, switch to Hindi, hear it read aloud, download the PDF and make a share link. Decoding a new video calls real AWS services, so it asks for a demo passcode; judges will find it in the [project writeup](docs/Andaaz_Se_Writeup.pdf).
 
 ---
 

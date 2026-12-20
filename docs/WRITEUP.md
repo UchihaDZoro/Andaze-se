@@ -29,6 +29,6 @@ The result is a recipe page that works like an Amazon product page. Every amount
 
 Each stage is cached per video, so a recipe costs about $0.30 once and every later view is free. S3, Transcribe, Rekognition, Translate, Polly and S3 sharing all run live in the deployed demo on Amazon EC2 (IAM instance role, secrets in SSM Parameter Store), and the site shows a status light for each. Bedrock was blocked on our new accounts, so the agent runs the same Strands code on Gemini with one setting.
 
-**Try it live:** http://100.49.146.43 · **Demo passcode** (only needed to decode a new video): `thodasa-2026`
+**Try it live:** https://100-49-146-43.sslip.io · **Demo passcode** (only needed to decode a new video): `thodasa-2026`
 
 **Repo:** github.com/UchihaDZoro/Andaze-se · **Demo:** https://youtu.be/JHHL7Cs54aQ

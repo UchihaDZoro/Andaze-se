@@ -7,8 +7,8 @@ The live demo runs on a single `t3.medium` Ubuntu 24.04 instance in `us-east-1`.
 | Compute | One EC2 instance, encrypted 30 GB gp3 volume, Elastic IP |
 | Credentials | An IAM **instance role** (`andaaz-se-server`): S3 on the project bucket only, Transcribe, Translate, Polly, Rekognition. No access keys on the server |
 | Secrets | `GEMINI_API_KEY` and `UPLOAD_PASSCODE` stored as **SSM Parameter Store** `SecureString` under `/andaaz-se/`, read once at boot |
-| Network | Security group opens port 80 only. No SSH: administration goes through SSM |
-| Process | `systemd` unit runs `server.py` as the `ubuntu` user on port 80 (`CAP_NET_BIND_SERVICE`), restarts on failure |
+| Network | Security group opens ports 80 and 443 only. Caddy terminates HTTPS with a Lets Encrypt certificate and proxies to the app on 127.0.0.1:8000. No SSH: administration goes through SSM |
+| Process | `systemd` runs `server.py` as the `ubuntu` user on 127.0.0.1:8000 and restarts it on failure; Caddy (also systemd) serves ports 80 and 443 |
 | Cost control | Browsing is open; decoding a new video needs the demo passcode, and uploads are capped at 300 MB |
 
 ## Steps
