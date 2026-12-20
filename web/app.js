@@ -192,46 +192,21 @@
   }).catch((e) => console.warn("demo panels", e));
 
   // ------------------------------------------------------------------ architecture diagram (live status)
-  const NODES = {
-    browser: { x: 30, y: 231, t: "Browser", s: "upload · live status" },
-    api: { x: 215, y: 231, t: "API server", s: "FastAPI · job runner" },
-    s3: { x: 405, y: 120, t: "Amazon S3", s: "private media bucket", aws: "s3" },
-    ffmpeg: { x: 405, y: 342, t: "ffmpeg", s: "audio + frames / 2 s" },
-    transcribe: { x: 605, y: 120, t: "Amazon Transcribe", s: "hi-IN + en-IN, timestamps", aws: "transcribe" },
-    vision: { x: 605, y: 342, t: "Vision model", s: "gestures · utensils · heat", llm: true },
-    agent: { x: 805, y: 231, t: "Strands agent", s: "look_closer · typed Recipe", llm: true },
-    rekognition: { x: 1010, y: 24, t: "Amazon Rekognition", s: "step-photo labels", aws: "rekognition" },
-    translate: { x: 1010, y: 124, t: "Amazon Translate", s: "Hindi recipe card", aws: "translate" },
-    polly: { x: 1010, y: 224, t: "Amazon Polly", s: "neural hi-IN voice", aws: "polly" },
-    pdf: { x: 1010, y: 324, t: "Recipe card", s: "PDF · scales servings" },
-    share: { x: 1010, y: 424, t: "S3 pre-signed link", s: "expires in 7 days", aws: "s3" },
-  };
-  const W = 170, H = 60;
-  const EDGES = [["browser", "api"], ["api", "s3"], ["api", "ffmpeg"], ["s3", "transcribe"], ["ffmpeg", "vision"], ["transcribe", "agent"], ["vision", "agent"],
-    ["agent", "rekognition"], ["agent", "translate"], ["agent", "polly"], ["agent", "pdf"], ["pdf", "share", "v"]];
-  function drawArch(status = {}, provider = "") {
-    const svg = $("#archSvg"), ns = "http://www.w3.org/2000/svg";
-    const groups = [[15, 205, "client"], [390, 195, "ingest"], [590, 395, "understand"], [995, 190, "deliver"]];
-    let html = groups.map(([x, w, l]) => `<rect class="grp" x="${x}" y="8" width="${w}" height="504" rx="18"/><text class="grp-l" x="${x + 16}" y="32">${l}</text>`).join("");
-    EDGES.forEach(([a, b, v], k) => {
-      const A = NODES[a], B = NODES[b];
-      const d = v ? `M${A.x + W / 2} ${A.y + H} L${B.x + W / 2} ${B.y}`
-        : (() => { const x1 = A.x + W, y1 = A.y + H / 2, x2 = B.x, y2 = B.y + H / 2, m = (x1 + x2) / 2; return `M${x1} ${y1} C${m} ${y1}, ${m} ${y2}, ${x2} ${y2}`; })();
-      html += `<path id="e${k}" class="edge${B.aws || A.aws ? " hot" : ""}" d="${d}"/>`;
-      html += `<circle class="pkt" r="3.2"><animateMotion dur="${2.2 + (k % 3) * 0.4}s" begin="${(k * 0.37) % 2.4}s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines=".5 0 .5 1"><mpath href="#e${k}"/></animateMotion></circle>`;
-    });
-    Object.entries(NODES).forEach(([k, n]) => {
-      const sub = n.llm ? (provider === "bedrock" ? "Amazon Bedrock" : "Bedrock-ready · Gemini now") : n.s;
-      const st = n.aws ? (status[n.aws] ? "ok" : "off") : "";
-      html += `<g class="node${n.aws ? " aws" : ""}" data-k="${k}"><rect x="${n.x}" y="${n.y}" width="${W}" height="${H}" rx="12"/>
-        <text class="t1" x="${n.x + 14}" y="${n.y + 26}">${esc(n.t)}</text><text class="t2" x="${n.x + 14}" y="${n.y + 44}">${esc(sub)}</text>
-        ${st ? `<circle class="stat ${st}" cx="${n.x + W - 14}" cy="${n.y + 14}" r="4"><title>${st === "ok" ? "live" : "needs IAM permission"}</title></circle>` : ""}</g>`;
-    });
-    svg.innerHTML = html;
-    if (!$(".legend")) $("#diagram").insertAdjacentHTML("afterend", `<div class="legend"><span><i style="background:#22c55e"></i>live on this server</span><span><i style="background:#6b7280"></i>wired up · waiting on IAM permission</span><span><i style="background:#ff9900"></i>data flow</span></div>`);
+  // Architecture: one generated SVG (web/architecture.svg) shared with the docs; status lights filled from /api/meta.
+  async function drawArch() {
+    const box = $("#diagram");
+    try {
+      box.innerHTML = await (await fetch("/architecture.svg?v=36")).text();
+      const m = await (await api("/api/meta")).json();
+      const aws = m.aws || {};
+      box.querySelectorAll(".stat").forEach((c) => {
+        const ok = !!aws[c.dataset.aws];
+        c.setAttribute("fill", ok ? "#22c55e" : "#6b7280");
+        c.querySelector("title").textContent = ok ? "live on this server" : "waiting on IAM permission";
+      });
+    } catch (e) { console.warn("architecture status", e); }
   }
   drawArch();
-  api("/api/meta").then((r) => r.json()).then((m) => drawArch(m.aws || {}, m.provider)).catch(() => {});
 
   // ------------------------------------------------------------------ toast
   const toast = (msg, ms = 3600) => { const t = $("#toast"); t.textContent = msg; t.hidden = false; clearTimeout(toast._t); toast._t = setTimeout(() => (t.hidden = true), ms); };

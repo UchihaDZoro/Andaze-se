@@ -1,91 +1,100 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 830" width="1400" height="830" role="img" aria-label="Andaaz Se architecture on AWS">
-  <defs>
-    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#ff9900"/></marker>
-    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#8a96a3"/></marker>
-    <style>
-      .t{font-family:Segoe UI,Helvetica Neue,Arial,sans-serif}
-      .h{font:700 30px Segoe UI,Helvetica Neue,Arial,sans-serif;fill:#fff}
-      .s{font:400 16px Segoe UI,Helvetica Neue,Arial,sans-serif;fill:#b9c2cc}
-      .grp{fill:rgba(255,255,255,.03);stroke:rgba(255,255,255,.16);stroke-dasharray:6 8}
-      .gl{font:700 13px Segoe UI,Arial,sans-serif;fill:#9aa6b2;letter-spacing:2px}
-      .n{fill:#37475a;stroke:rgba(255,255,255,.14)}
-      .aws{fill:#37475a;stroke:#ff9900;stroke-width:1.6}
-      .n1{font:700 16px Segoe UI,Arial,sans-serif;fill:#fff}
-      .n2{font:400 13px Segoe UI,Arial,sans-serif;fill:#b9c2cc}
-      .badge{font:700 10px Segoe UI,Arial,sans-serif;fill:#232f3e}
-      .e{fill:none;stroke:#ff9900;stroke-width:2}
-      .eg{fill:none;stroke:#8a96a3;stroke-width:2;stroke-dasharray:5 6}
-      .el{font:600 12px Segoe UI,Arial,sans-serif;fill:#ffd38a}
-    </style>
-  </defs>
-  <rect width="1400" height="830" fill="#232f3e"/>
-  <rect y="0" width="1400" height="6" fill="#ff9900"/>
-  <text x="48" y="64" class="h">Andaaz Se — system architecture</text>
-  <text x="48" y="94" class="s">Video in, measured recipe card out. Every stage is cached per video in work/&lt;id&gt;/ so nothing is paid for twice.</text>
-
-  <!-- groups -->
-  <rect class="grp" x="30" y="130" width="230" height="600" rx="18"/><text class="gl" x="50" y="160">CLIENT</text>
-  <rect class="grp" x="285" y="130" width="250" height="600" rx="18"/><text class="gl" x="305" y="160">API · FASTAPI</text>
-  <rect class="grp" x="560" y="130" width="250" height="600" rx="18"/><text class="gl" x="580" y="160">INGEST · LISTEN</text>
-  <rect class="grp" x="835" y="130" width="250" height="600" rx="18"/><text class="gl" x="855" y="160">UNDERSTAND</text>
-  <rect class="grp" x="1110" y="130" width="260" height="600" rx="18"/><text class="gl" x="1130" y="160">DELIVER</text>
-
-  <!-- client -->
-  <rect class="n" x="50" y="200" width="190" height="78" rx="12"/><text class="n1" x="66" y="232">Web app</text><text class="n2" x="66" y="254">Vanilla JS · GSAP · Lenis</text>
-  <rect class="n" x="50" y="320" width="190" height="78" rx="12"/><text class="n1" x="66" y="352">Upload + tracker</text><text class="n2" x="66" y="374">XHR progress · polling</text>
-  <rect class="n" x="50" y="440" width="190" height="78" rx="12"/><text class="n1" x="66" y="472">Recipe page</text><text class="n2" x="66" y="494">scale · seek · listen</text>
-  <rect class="n" x="50" y="560" width="190" height="78" rx="12"/><text class="n1" x="66" y="592">Family on WhatsApp</text><text class="n2" x="66" y="614">opens the shared PDF</text>
-
-  <!-- api -->
-  <rect class="n" x="305" y="200" width="210" height="78" rx="12"/><text class="n1" x="321" y="232">POST /api/upload</text><text class="n2" x="321" y="254">content-hash id · dedupes uploads</text>
-  <rect class="n" x="305" y="320" width="210" height="78" rx="12"/><text class="n1" x="321" y="352">Job runner</text><text class="n2" x="321" y="374">background thread · stages</text>
-  <rect class="n" x="305" y="440" width="210" height="78" rx="12"/><text class="n1" x="321" y="472">Recipe / PDF / speak</text><text class="n2" x="321" y="494">?serves= · ?lang=hi</text>
-  <rect class="n" x="305" y="560" width="210" height="78" rx="12"/><text class="n1" x="321" y="592">AWS status probe</text><text class="n2" x="321" y="614">live lights in the UI</text>
-
-  <!-- ingest -->
-  <rect class="n" x="580" y="200" width="210" height="78" rx="12"/><text class="n1" x="596" y="232">ffmpeg</text><text class="n2" x="596" y="254">16 kHz audio · frame / 2 s</text>
-  <rect class="aws" x="580" y="320" width="210" height="78" rx="12"/><text class="n1" x="596" y="352">Amazon S3</text><text class="n2" x="596" y="374">private bucket · no public</text>
-  <rect class="aws" x="580" y="440" width="210" height="78" rx="12"/><text class="n1" x="596" y="472">Amazon Transcribe</text><text class="n2" x="596" y="494">IdentifyMultipleLanguages</text>
-  <rect x="580" y="560" width="210" height="78" rx="12" fill="#2b3a4c" stroke="rgba(255,255,255,.14)"/><text class="n1" x="596" y="592">transcript.json</text><text class="n2" x="596" y="614">hi-IN + en-IN · timestamps</text>
-
-  <!-- understand -->
-  <rect class="n" x="855" y="200" width="210" height="78" rx="12"/><text class="n1" x="871" y="232">Vision model</text><text class="n2" x="871" y="254">gesture · utensil · heat</text>
-  <rect class="n" x="855" y="320" width="210" height="110" rx="12" stroke="#ff9900" stroke-width="1.6"/><text class="n1" x="871" y="352">Strands agent</text><text class="n2" x="871" y="374">said ↔ shown alignment</text><text class="n2" x="871" y="394">tool: look_closer(t)</text><text class="n2" x="871" y="414">output: typed Recipe</text>
-  <rect class="aws" x="855" y="460" width="210" height="78" rx="12"/><text class="n1" x="871" y="492">Amazon Bedrock</text><text class="n2" x="871" y="514">Nova Pro · Claude (default)</text>
-  <rect x="855" y="560" width="210" height="78" rx="12" fill="#2b3a4c" stroke="rgba(255,255,255,.14)"/><text class="n1" x="871" y="592">recipe.json</text><text class="n2" x="871" y="614">amounts · confidence · evidence</text>
-
-  <!-- deliver -->
-  <rect class="aws" x="1130" y="200" width="220" height="70" rx="12"/><text class="n1" x="1146" y="230">Amazon Rekognition</text><text class="n2" x="1146" y="252">DetectLabels on step photos</text>
-  <rect class="aws" x="1130" y="290" width="220" height="70" rx="12"/><text class="n1" x="1146" y="320">Amazon Translate</text><text class="n2" x="1146" y="342">full Hindi recipe card</text>
-  <rect class="aws" x="1130" y="380" width="220" height="70" rx="12"/><text class="n1" x="1146" y="410">Amazon Polly</text><text class="n2" x="1146" y="432">neural hi-IN voice · Kajal</text>
-  <rect class="n" x="1130" y="470" width="220" height="70" rx="12"/><text class="n1" x="1146" y="500">Recipe card PDF</text><text class="n2" x="1146" y="522">headless Chrome · A4</text>
-  <rect class="aws" x="1130" y="560" width="220" height="78" rx="12"/><text class="n1" x="1146" y="592">S3 pre-signed URL</text><text class="n2" x="1146" y="614">private share · 7-day expiry</text>
-
-  <!-- edges -->
-  <path class="e" d="M240 359 H300" marker-end="url(#a)"/>
-  <path class="e" d="M410 278 V316" marker-end="url(#a)"/>
-  <path class="e" d="M515 359 C545 359 545 239 576 239" marker-end="url(#a)"/>
-  <path class="e" d="M685 278 V316" marker-end="url(#a)"/><text class="el" x="694" y="302">audio</text>
-  <path class="e" d="M685 398 V436" marker-end="url(#a)"/>
-  <path class="e" d="M685 518 V556" marker-end="url(#a)"/>
-  <path class="e" d="M790 239 H851" marker-end="url(#a)"/><text class="el" x="800" y="230">frames</text>
-  <path class="e" d="M960 278 V316" marker-end="url(#a)"/><text class="el" x="968" y="302">frame notes</text>
-  <path class="e" d="M790 599 C 830 599 820 375 851 375" marker-end="url(#a)"/>
-  <path class="eg" d="M960 430 V456" marker-end="url(#g)"/>
-  <path class="e" d="M960 538 V556" marker-end="url(#a)"/>
-  <path class="eg" d="M1065 345 C 1100 345 1100 250 1065 250" marker-end="url(#g)"/><text class="el" x="1072" y="300">zoom</text>
-  <path class="e" d="M1065 599 C 1095 599 1095 235 1126 235" marker-end="url(#a)"/>
-  <path class="e" d="M1065 599 C 1100 599 1100 325 1126 325" marker-end="url(#a)"/>
-  <path class="e" d="M1065 599 C 1105 599 1105 415 1126 415" marker-end="url(#a)"/>
-  <path class="e" d="M1065 599 C 1110 599 1110 505 1126 505" marker-end="url(#a)"/>
-  <path class="e" d="M1240 540 V556" marker-end="url(#a)"/>
-  <path class="eg" d="M1130 600 C 700 700 300 700 240 600" marker-end="url(#g)"/><text class="el" x="640" y="690">share link sent to family</text>
-  <path class="eg" d="M305 479 H244" marker-end="url(#g)"/>
-
-  <!-- legend -->
-  <rect x="48" y="756" width="16" height="16" rx="4" fill="#37475a" stroke="#ff9900" stroke-width="1.6"/><text x="74" y="769" class="n2">AWS service</text>
-  <rect x="190" y="756" width="16" height="16" rx="4" fill="#37475a" stroke="rgba(255,255,255,.3)"/><text x="216" y="769" class="n2">our code</text>
-  <line x1="310" y1="764" x2="350" y2="764" stroke="#ff9900" stroke-width="2"/><text x="360" y="769" class="n2">data flow</text>
-  <line x1="460" y1="764" x2="500" y2="764" stroke="#8a96a3" stroke-width="2" stroke-dasharray="5 6"/><text x="510" y="769" class="n2">on demand / optional</text>
-  <text x="48" y="804" class="n2">Bedrock is the default model provider; the hackathon demo ran the same Strands agent on Gemini (Bedrock was blocked on our accounts).</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1490 690" width="1490" height="690" role="img" aria-label="Andaaz Se architecture" font-family="Inter, Segoe UI, Helvetica Neue, Arial, sans-serif">
+<defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#ff9900"/></marker>
+  <marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#8d99a6"/></marker>
+</defs>
+<rect width="1490" height="690" rx="18" fill="#1b2430"/>
+<text x="40" y="44" fill="#fff" font-size="22" font-weight="700">Andaaz Se · system architecture</text>
+<text x="40" y="70" fill="#9aa5b1" font-size="13.5">Video in, measured recipe card out. Each stage saves its result per video, so nothing is paid for twice.</text>
+<rect x="40" y="92" width="250" height="480" rx="14" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.10)"/>
+<text x="56" y="116" fill="#8d99a6" font-size="11" font-weight="700" letter-spacing="1.6">01 · CLIENT</text>
+<rect x="330" y="92" width="250" height="480" rx="14" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.10)"/>
+<text x="346" y="116" fill="#8d99a6" font-size="11" font-weight="700" letter-spacing="1.6">02 · PREPARE</text>
+<rect x="620" y="92" width="250" height="480" rx="14" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.10)"/>
+<text x="636" y="116" fill="#8d99a6" font-size="11" font-weight="700" letter-spacing="1.6">03 · LISTEN + WATCH</text>
+<rect x="910" y="92" width="250" height="480" rx="14" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.10)"/>
+<text x="926" y="116" fill="#8d99a6" font-size="11" font-weight="700" letter-spacing="1.6">04 · REASON</text>
+<rect x="1200" y="92" width="250" height="480" rx="14" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.10)"/>
+<text x="1216" y="116" fill="#8d99a6" font-size="11" font-weight="700" letter-spacing="1.6">05 · DELIVER</text>
+<path id="e0" d="M275.0 340.0 L345.0 340.0" fill="none" stroke="#ff9900" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah)"/>
+<text x="289" y="332" text-anchor="start" fill="#ffb547" font-size="11.5" font-weight="600">video</text>
+<path id="e1" d="M565.0 340.0 L588.0 340.0 Q600.0 340.0 600.0 328.0 L600.0 192.0 Q600.0 180.0 612.0 180.0 L635.0 180.0" fill="none" stroke="#ff9900" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah)"/>
+<text x="592" y="262" text-anchor="end" fill="#ffb547" font-size="11.5" font-weight="600">audio</text>
+<path id="e2" d="M565.0 340.0 L588.0 340.0 Q600.0 340.0 600.0 352.0 L600.0 488.0 Q600.0 500.0 612.0 500.0 L635.0 500.0" fill="none" stroke="#ff9900" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah)"/>
+<text x="592" y="428" text-anchor="end" fill="#ffb547" font-size="11.5" font-weight="600">frames</text>
+<path id="e3" d="M745.0 212.0 L745.0 258.0" fill="none" stroke="#ff9900" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah)"/>
+<path id="e4" d="M855.0 290.0 L878.0 290.0 Q890.0 290.0 890.0 302.0 L890.0 328.0 Q890.0 340.0 902.0 340.0 L925.0 340.0" fill="none" stroke="#ff9900" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah)"/>
+<text x="865" y="282" text-anchor="start" fill="#ffb547" font-size="11.5" font-weight="600">transcript</text>
+<path id="e5" d="M855.0 500.0 L878.0 500.0 Q890.0 500.0 890.0 488.0 L890.0 352.0 Q890.0 340.0 902.0 340.0 L925.0 340.0" fill="none" stroke="#ff9900" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah)"/>
+<text x="882" y="428" text-anchor="end" fill="#ffb547" font-size="11.5" font-weight="600">frame notes</text>
+<path id="e6" d="M1035.0 372.0 L1035.0 468.0" fill="none" stroke="#8d99a6" stroke-width="2" stroke-dasharray="6 6" marker-start="url(#ahg)" marker-end="url(#ahg)"/>
+<text x="1045" y="424" text-anchor="start" fill="#9aa5b1" font-size="11.5" font-weight="600">model calls</text>
+<path id="e7" d="M1145.0 340.0 L1168.0 340.0 Q1180.0 340.0 1180.0 328.0 L1180.0 176.0 Q1180.0 164.0 1192.0 164.0 L1215.0 164.0" fill="none" stroke="#ff9900" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah)"/>
+<path id="e8" d="M1145.0 340.0 L1168.0 340.0 Q1180.0 340.0 1180.0 328.0 L1180.0 264.0 Q1180.0 252.0 1192.0 252.0 L1215.0 252.0" fill="none" stroke="#ff9900" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah)"/>
+<path id="e9" d="M1145.0 340.0 L1215.0 340.0" fill="none" stroke="#ff9900" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah)"/>
+<path id="e10" d="M1145.0 340.0 L1168.0 340.0 Q1180.0 340.0 1180.0 352.0 L1180.0 416.0 Q1180.0 428.0 1192.0 428.0 L1215.0 428.0" fill="none" stroke="#ff9900" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah)"/>
+<path id="e11" d="M1145.0 340.0 L1168.0 340.0 Q1180.0 340.0 1180.0 352.0 L1180.0 504.0 Q1180.0 516.0 1192.0 516.0 L1215.0 516.0" fill="none" stroke="#ff9900" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah)"/>
+<path id="e12" d="M1325.0 548.0 L1325.0 594.0 Q1325.0 606.0 1313.0 606.0 L177.0 606.0 Q165.0 606.0 165.0 594.0 L165.0 548.0" fill="none" stroke="#8d99a6" stroke-width="2" stroke-dasharray="6 6" marker-end="url(#ahg)"/>
+<text x="650" y="598" text-anchor="start" fill="#9aa5b1" font-size="11.5" font-weight="600">share link sent to the family</text>
+<g class="node" data-k="browser"><rect x="55" y="308.0" width="220" height="64" rx="10" fill="#2b3848" stroke="rgba(255,255,255,0.16)" stroke-width="1"/>
+<text x="69" y="335.0" fill="#fff" font-size="14.5" font-weight="700">Family member</text>
+<text x="69" y="355.0" fill="#aab4bf" font-size="12">browser · upload · recipe page</text>
+</g>
+<g class="node" data-k="whatsapp"><rect x="55" y="484.0" width="220" height="64" rx="10" fill="#2b3848" stroke="rgba(255,255,255,0.16)" stroke-width="1"/>
+<text x="69" y="511.0" fill="#fff" font-size="14.5" font-weight="700">Family WhatsApp</text>
+<text x="69" y="531.0" fill="#aab4bf" font-size="12">opens the shared recipe card</text>
+</g>
+<g class="node" data-k="prepare"><rect x="345" y="308.0" width="220" height="64" rx="10" fill="#2b3848" stroke="rgba(255,255,255,0.16)" stroke-width="1"/>
+<text x="359" y="335.0" fill="#fff" font-size="14.5" font-weight="700">API server + ffmpeg</text>
+<text x="359" y="355.0" fill="#aab4bf" font-size="12">FastAPI · audio + frame every 2 s</text>
+</g>
+<g class="node" data-k="s3"><rect x="635" y="148.0" width="220" height="64" rx="10" fill="#2b3848" stroke="#ff9900" stroke-width="1.6"/>
+<text x="649" y="175.0" fill="#fff" font-size="14.5" font-weight="700">Amazon S3</text>
+<text x="649" y="195.0" fill="#aab4bf" font-size="12">private bucket · no public access</text>
+</g>
+<g class="node" data-k="transcribe"><rect x="635" y="258.0" width="220" height="64" rx="10" fill="#2b3848" stroke="#ff9900" stroke-width="1.6"/>
+<text x="649" y="285.0" fill="#fff" font-size="14.5" font-weight="700">Amazon Transcribe</text>
+<text x="649" y="305.0" fill="#aab4bf" font-size="12">Hindi + English · timestamps</text>
+</g>
+<g class="node" data-k="vision"><rect x="635" y="468.0" width="220" height="64" rx="10" fill="#2b3848" stroke="rgba(255,255,255,0.16)" stroke-width="1"/>
+<text x="649" y="495.0" fill="#fff" font-size="14.5" font-weight="700">Vision model</text>
+<text x="649" y="515.0" fill="#aab4bf" font-size="12">gestures · utensils · heat</text>
+</g>
+<g class="node" data-k="agent"><rect x="925" y="308.0" width="220" height="64" rx="10" fill="#2b3848" stroke="rgba(255,255,255,0.16)" stroke-width="1"/>
+<text x="939" y="335.0" fill="#fff" font-size="14.5" font-weight="700">Strands agent</text>
+<text x="939" y="355.0" fill="#aab4bf" font-size="12">aligns words with frames</text>
+</g>
+<g class="node" data-k="model"><rect x="925" y="468.0" width="220" height="64" rx="10" fill="#2b3848" stroke="#ff9900" stroke-width="1.6"/>
+<text x="939" y="495.0" fill="#fff" font-size="14.5" font-weight="700">Amazon Bedrock</text>
+<text x="939" y="515.0" fill="#aab4bf" font-size="12">Nova · Claude  (Gemini in demo)</text>
+</g>
+<g class="node" data-k="rekognition"><rect x="1215" y="132.0" width="220" height="64" rx="10" fill="#2b3848" stroke="#ff9900" stroke-width="1.6"/>
+<text x="1229" y="159.0" fill="#fff" font-size="14.5" font-weight="700">Amazon Rekognition</text>
+<text x="1229" y="179.0" fill="#aab4bf" font-size="12">labels on each step photo</text>
+</g>
+<g class="node" data-k="translate"><rect x="1215" y="220.0" width="220" height="64" rx="10" fill="#2b3848" stroke="#ff9900" stroke-width="1.6"/>
+<text x="1229" y="247.0" fill="#fff" font-size="14.5" font-weight="700">Amazon Translate</text>
+<text x="1229" y="267.0" fill="#aab4bf" font-size="12">full Hindi recipe card</text>
+</g>
+<g class="node" data-k="polly"><rect x="1215" y="308.0" width="220" height="64" rx="10" fill="#2b3848" stroke="#ff9900" stroke-width="1.6"/>
+<text x="1229" y="335.0" fill="#fff" font-size="14.5" font-weight="700">Amazon Polly</text>
+<text x="1229" y="355.0" fill="#aab4bf" font-size="12">steps read aloud · hi-IN</text>
+</g>
+<g class="node" data-k="pdf"><rect x="1215" y="396.0" width="220" height="64" rx="10" fill="#2b3848" stroke="rgba(255,255,255,0.16)" stroke-width="1"/>
+<text x="1229" y="423.0" fill="#fff" font-size="14.5" font-weight="700">Recipe card PDF</text>
+<text x="1229" y="443.0" fill="#aab4bf" font-size="12">A4 · scales any servings</text>
+</g>
+<g class="node" data-k="share"><rect x="1215" y="484.0" width="220" height="64" rx="10" fill="#2b3848" stroke="#ff9900" stroke-width="1.6"/>
+<text x="1229" y="511.0" fill="#fff" font-size="14.5" font-weight="700">S3 pre-signed link</text>
+<text x="1229" y="531.0" fill="#aab4bf" font-size="12">private · expires in 7 days</text>
+</g>
+<rect x="40" y="646" width="14" height="14" rx="3" fill="#2b3848" stroke="#ff9900" stroke-width="1.6"/>
+<text x="70" y="657" fill="#aab4bf" font-size="12.5">AWS service</text>
+<rect x="183.2" y="646" width="14" height="14" rx="3" fill="#2b3848" stroke="rgba(255,255,255,0.3)" stroke-width="1.6"/>
+<text x="213.2" y="657" fill="#aab4bf" font-size="12.5">our code</text>
+<line x1="304.79999999999995" y1="653" x2="326.79999999999995" y2="653" stroke="#ff9900" stroke-width="2"/>
+<text x="334.79999999999995" y="657" fill="#aab4bf" font-size="12.5">data flow</text>
+<line x1="433.59999999999997" y1="653" x2="455.59999999999997" y2="653" stroke="#8d99a6" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="463.59999999999997" y="657" fill="#aab4bf" font-size="12.5">model calls / sharing</text>
+<text x="1450" y="657" text-anchor="end" fill="#8d99a6" font-size="12">Bedrock is the default model provider; the demo runs the same Strands agent on Gemini.</text>
 </svg>

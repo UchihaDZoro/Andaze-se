@@ -200,6 +200,7 @@ section { position: relative; }
 .arch .sec-head .muted { color: #b9c2cc; }
 .diagram { background: var(--navy-2); padding: 6px 20px 20px; }
 #archSvg { width: 100%; height: auto; display: block; }
+#diagram > svg { width: 100%; height: auto; display: block; }
 #archSvg .edge { fill: none; stroke: rgba(255,255,255,.16); stroke-width: 1.4; }
 #archSvg .edge.hot { stroke: rgba(255,153,0,.55); }
 #archSvg .pkt { fill: var(--amz); }

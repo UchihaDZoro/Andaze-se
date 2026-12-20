@@ -64,7 +64,7 @@ A **Strands agent** lines the two up on the same timeline and turns every vague 
 
 ## Architecture
 
-<img src="docs/assets/architecture.svg" alt="Architecture" width="100%">
+<img src="docs/assets/architecture.png" alt="Andaaz Se architecture: client, prepare, listen + watch, reason, deliver" width="100%">
 
 ```mermaid
 sequenceDiagram
